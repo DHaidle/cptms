@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPTMS — AI-Powered Freight Dispatch</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f1b2d;
+      --blue: #1a3a5c;
+      --accent: #2e7dce;
+      --light: #e8f0fa;
+      --white: #ffffff;
+      --gray: #6b7a90;
+      --text: #1e2d3d;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav { background: var(--navy); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { color: var(--white); font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; }
+    .logo span { color: var(--accent); }
+    nav a { color: #a0b4cc; text-decoration: none; font-size: 0.9rem; margin-left: 28px; }
+    nav a:hover { color: var(--white); }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: var(--white); text-align: center; padding: 90px 5% 80px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; color: #a0b4cc; max-width: 600px; margin: 0 auto 36px; line-height: 1.7; }
+    .btn { display: inline-block; background: var(--accent); color: var(--white); padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+    .btn:hover { background: #2568b0; }
+    .btn-outline { background: transparent; border: 2px solid #a0b4cc; color: var(--white); margin-left: 12px; }
+    .btn-outline:hover { border-color: var(--white); background: transparent; }
+
+    /* FEATURES */
+    .section { padding: 70px 5%; }
+    .section-title { text-align: center; font-size: 1.9rem; font-weight: 700; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--gray); font-size: 1rem; margin-bottom: 50px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+    .card { background: var(--light); border-radius: 10px; padding: 32px 28px; }
+    .card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--gray); font-size: 0.95rem; line-height: 1.65; }
+
+    /* HOW IT WORKS */
+    .how { background: var(--light); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .step { text-align: center; }
+    .step-num { width: 48px; height: 48px; background: var(--accent); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; margin: 0 auto 14px; }
+    .step h4 { font-weight: 700; margin-bottom: 8px; }
+    .step p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+    /* SMS HIGHLIGHT */
+    .sms-section { background: var(--navy); color: var(--white); text-align: center; padding: 70px 5%; }
+    .sms-section h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 16px; }
+    .sms-section p { color: #a0b4cc; max-width: 580px; margin: 0 auto 32px; line-height: 1.7; font-size: 1rem; }
+    .sms-keywords { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .keyword { background: rgba(46,125,206,0.2); border: 1px solid var(--accent); color: var(--white); padding: 10px 24px; border-radius: 6px; font-family: monospace; font-size: 1.1rem; font-weight: 700; }
+    .keyword span { color: #a0b4cc; font-size: 0.75rem; font-family: sans-serif; font-weight: 400; display: block; margin-top: 4px; }
+
+    /* CONTACT */
+    .contact { padding: 70px 5%; max-width: 800px; margin: 0 auto; text-align: center; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+    .contact-item { background: var(--light); border-radius: 10px; padding: 28px; }
+    .contact-item .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .contact-item h4 { font-weight: 700; margin-bottom: 6px; }
+    .contact-item a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: #a0b4cc; text-align: center; padding: 32px 5%; font-size: 0.85rem; }
+    footer a { color: #a0b4cc; text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: var(--white); }
+    .footer-links { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CP<span>TMS</span></div>
+    <div>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+      <a href="sms-optin.html">SMS Info</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Freight Dispatch,<br /><span>Powered by AI</span></h1>
+    <p>CPTMS connects shippers, dispatchers, and drivers through intelligent automation — real-time SMS updates, AI-powered quoting, and seamless load management from quote to delivery.</p>
+    <a href="#contact" class="btn">Get in Touch</a>
+    <a href="sms-optin.html" class="btn btn-outline">SMS Program</a>
+  </section>
+
+  <section class="section" id="features">
+    <h2 class="section-title">Built for Modern Freight</h2>
+    <p class="section-sub">Everything a dispatcher needs, from first quote to final delivery.</p>
+    <div class="features">
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Real-Time Driver SMS</h3>
+        <p>Drivers receive automated dispatch messages and check in via text — no app required. The system tracks every status update from pickup to delivery.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI-Powered Intake</h3>
+        <p>Inbound freight requests are parsed automatically by AI, extracting pickup, delivery, commodity, and weight — saving dispatchers hours of manual entry.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Quote to Cash</h3>
+        <p>From customer quote request to signed acceptance to delivery confirmation — one unified platform tracks every step of the order lifecycle.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚚</div>
+        <h3>Carrier Management</h3>
+        <p>Search, qualify, and assign carriers with built-in FMCSA verification, blacklist enforcement, and document collection.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📧</div>
+        <h3>Email Integration</h3>
+        <p>Inbound customer emails are automatically parsed and converted to orders. Quotes go out with one click and customers can sign digitally.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Pricing Analytics</h3>
+        <p>Track quote acceptance rates, turnaround times, and lane performance. Know which lanes win and which need attention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">A simple, automated flow from request to delivery.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Request Received</h4>
+        <p>Customer emails or calls with a freight request. AI extracts the details automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Quote Sent</h4>
+        <p>Dispatcher reviews, prices, and sends a quote. Customer signs digitally.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Carrier Assigned</h4>
+        <p>Best carrier is selected, dispatched, and notified via SMS.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Driver Check-Ins</h4>
+        <p>Driver texts status updates throughout the haul. Everyone stays informed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Delivered</h4>
+        <p>Delivery confirmed, documents collected, load closed out automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sms-section">
+    <h2>Driver SMS Program</h2>
+    <p>Our SMS program keeps drivers connected without requiring any app download. Drivers opt in by texting a keyword and receive automated dispatch and status update messages.</p>
+    <div class="sms-keywords">
+      <div class="keyword">STOP <span>Opt out of all messages</span></div>
+      <div class="keyword">HELP <span>Get support information</span></div>
+    </div>
+    <p style="font-size:0.85rem; color:#6b8099;">Message and data rates may apply. Message frequency varies. <a href="sms-optin.html" style="color:var(--accent);">Full SMS Terms</a> · <a href="privacy.html" style="color:var(--accent);">Privacy Policy</a></p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Questions about our platform or SMS program? Reach out anytime.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="icon">📞</div>
+        <h4>Phone</h4>
+        <a href="tel:+12245349768">(224) 534-9768</a>
+      </div>
+      <div class="contact-item">
+        <div class="icon">✉️</div>
+        <h4>Email</h4>
+        <a href="mailto:info@cptms.com">info@cptms.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🌐</div>
+        <h4>Website</h4>
+        <a href="https://cptms.com">cptms.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="sms-optin.html">SMS Terms</a>
+    </div>
+    <div>&copy; 2026 CPTMS. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

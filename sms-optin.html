@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS Program — CPTMS</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --navy: #0f1b2d; --blue: #1a3a5c; --accent: #2e7dce; --light: #e8f0fa; --white: #ffffff; --gray: #6b7a90; --text: #1e2d3d; --green: #1a7a4a; --red: #9b2020; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--white); }
+    nav { background: var(--navy); padding: 0 5%; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { color: var(--white); font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; }
+    .logo span { color: var(--accent); }
+    nav a { color: #a0b4cc; text-decoration: none; font-size: 0.9rem; margin-left: 28px; }
+
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: var(--white); padding: 60px 5% 50px; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 14px; }
+    .hero p { color: #a0b4cc; font-size: 1rem; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    .content { max-width: 860px; margin: 0 auto; padding: 50px 5%; }
+
+    .section-block { margin-bottom: 44px; }
+    .section-block h2 { font-size: 1.3rem; font-weight: 700; color: var(--navy); border-left: 4px solid var(--accent); padding-left: 14px; margin-bottom: 16px; }
+    .section-block p, .section-block li { font-size: 0.97rem; color: var(--gray); line-height: 1.75; margin-bottom: 10px; }
+    .section-block ul, .section-block ol { padding-left: 22px; }
+    .section-block li { margin-bottom: 8px; }
+
+    .keyword-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .keyword-table th { background: var(--navy); color: var(--white); padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+    .keyword-table td { padding: 12px 16px; border-bottom: 1px solid #dde6f0; font-size: 0.92rem; color: var(--text); }
+    .keyword-table tr:last-child td { border-bottom: none; }
+    .keyword-table tr:nth-child(even) td { background: var(--light); }
+    .kw { font-family: monospace; font-weight: 700; font-size: 1rem; color: var(--accent); }
+
+    .alert { border-radius: 8px; padding: 18px 22px; margin: 20px 0; font-size: 0.93rem; line-height: 1.65; }
+    .alert-blue { background: #deeafa; border-left: 4px solid var(--accent); color: #1a3a5c; }
+    .alert-green { background: #d4eddf; border-left: 4px solid var(--green); color: #0f3d23; }
+    .alert-red { background: #fde8e8; border-left: 4px solid var(--red); color: #5a1010; }
+
+    .optin-steps { counter-reset: steps; list-style: none; padding: 0; }
+    .optin-steps li { counter-increment: steps; display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+    .optin-steps li::before { content: counter(steps); min-width: 36px; height: 36px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .optin-steps li div strong { display: block; font-size: 0.97rem; color: var(--navy); margin-bottom: 4px; }
+    .optin-steps li div span { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    .contact-box { background: var(--light); border-radius: 10px; padding: 28px; text-align: center; }
+    .contact-box p { color: var(--gray); font-size: 0.95rem; margin-bottom: 8px; }
+    .contact-box a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 1rem; }
+    .updated { text-align: center; color: var(--gray); font-size: 0.82rem; margin-top: 40px; padding-top: 20px; border-top: 1px solid #dde6f0; }
+
+    footer { background: var(--navy); color: #a0b4cc; text-align: center; padding: 28px 5%; font-size: 0.85rem; }
+    footer a { color: #a0b4cc; text-decoration: none; margin: 0 10px; }
+    .footer-links { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">CP<span>TMS</span></a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>SMS Messaging Program</h1>
+    <p>How our driver and customer SMS notification program works, including how to opt in, opt out, and get help.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="section-block">
+      <h2>About Our SMS Program</h2>
+      <p>CPTMS operates an SMS messaging program that sends automated text messages to drivers and customers involved in freight dispatch operations. Messages include load dispatch notifications, pickup and delivery status updates, detention alerts, and customer quote and delivery confirmations.</p>
+      <p>Messages are sent from our platform phone number. Standard message and data rates from your mobile carrier may apply.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>How to Opt In</h2>
+      <div class="alert alert-blue">
+        <strong>Driver Opt-In:</strong> To receive dispatch messages as a driver, text the keyword <strong>HPDRIVE</strong> to our platform number. You will receive a confirmation message once your consent is recorded. No dispatch messages will be sent until you opt in.
+      </div>
+      <ol class="optin-steps">
+        <li>
+          <div>
+            <strong>Text the keyword</strong>
+            <span>Send <strong>HPDRIVE</strong> from your mobile phone to our dispatch number provided by your carrier or broker.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Receive confirmation</strong>
+            <span>You'll get a confirmation text acknowledging your opt-in. Keep this for your records.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Start receiving messages</strong>
+            <span>Dispatch notifications, pickup confirmations, and status update requests will be sent to your number for active loads.</span>
+          </div>
+        </li>
+      </ol>
+      <p><strong>Customers</strong> may opt in to receive quote status and delivery notifications via the contact form or by verbal consent with a CPTMS representative. Consent is recorded and retained.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>SMS Keywords</h2>
+      <table class="keyword-table">
+        <thead>
+          <tr><th>Keyword</th><th>What It Does</th><th>Response</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw">HPDRIVE</span></td>
+            <td>Opt in to driver dispatch SMS messages</td>
+            <td>Confirmation of opt-in; you will begin receiving dispatch messages</td>
+          </tr>
+          <tr>
+            <td><span class="kw">STOP</span></td>
+            <td>Opt out of all messages immediately</td>
+            <td>Confirmation that you have been removed from all messaging</td>
+          </tr>
+          <tr>
+            <td><span class="kw">STOP ALL</span></td>
+            <td>Opt out of all messages (alternate)</td>
+            <td>Confirmation of opt-out</td>
+          </tr>
+          <tr>
+            <td><span class="kw">CANCEL</span></td>
+            <td>Opt out of all messages (alternate)</td>
+            <td>Confirmation of opt-out</td>
+          </tr>
+          <tr>
+            <td><span class="kw">UNSUBSCRIBE</span></td>
+            <td>Opt out of all messages (alternate)</td>
+            <td>Confirmation of opt-out</td>
+          </tr>
+          <tr>
+            <td><span class="kw">HELP</span></td>
+            <td>Request support information</td>
+            <td>Contact information and instructions for reaching CPTMS support</td>
+          </tr>
+          <tr>
+            <td><span class="kw">INFO</span></td>
+            <td>Request program information</td>
+            <td>Description of the messaging program and how to opt out</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-block">
+      <h2>How to Opt Out</h2>
+      <div class="alert alert-red">
+        <strong>To stop all messages immediately:</strong> Reply <strong>STOP</strong> to any message you receive from us. You will receive one final confirmation and no further messages will be sent to your number.
+      </div>
+      <p>You may also opt out by:</p>
+      <ul>
+        <li>Calling us at <strong>(224) 534-9768</strong></li>
+        <li>Emailing <strong>info@cptms.com</strong> with your phone number and a request to be removed</li>
+        <li>Asking your dispatcher or broker to remove your number from the system</li>
+      </ul>
+      <p>Opt-out requests are processed immediately. If you opt out and later wish to receive messages again, you may re-enroll by texting <strong>HPDRIVE</strong> again.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Message Frequency &amp; Cost</h2>
+      <ul>
+        <li><strong>Message frequency:</strong> Varies based on active loads. Drivers may receive several messages per load (dispatch, pickup confirmation, delivery confirmation, etc.). Customers typically receive 1–3 messages per shipment.</li>
+        <li><strong>Message and data rates may apply</strong> based on your mobile carrier's plan.</li>
+        <li>CPTMS does not charge for SMS messages. Carrier rates are your responsibility.</li>
+        <li>Messages are sent only to opted-in recipients. We do not send marketing or promotional messages.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Types of Messages You May Receive</h2>
+      <div class="alert alert-green">
+        Our SMS program is operational, not promotional. You will only receive messages related to freight loads you are actively involved with.
+      </div>
+      <ul>
+        <li>Load dispatch notification with pickup details</li>
+        <li>Pickup arrival and confirmation prompt</li>
+        <li>In-transit check-in requests</li>
+        <li>Delivery arrival and confirmation prompt</li>
+        <li>Detention notifications</li>
+        <li>Customer quote sent / accepted / expired notifications</li>
+        <li>Delivery confirmation for customers</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Privacy &amp; Data</h2>
+      <p>Your mobile number is used only for the purpose of freight dispatch communications. We do not sell, share, or rent your phone number to third parties for marketing purposes.</p>
+      <p>For full details on how we collect and use your information, see our <a href="privacy.html" style="color:var(--accent);">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Get Help</h2>
+      <div class="contact-box">
+        <p>Text <strong>HELP</strong> to our dispatch number, or contact us directly:</p>
+        <p><a href="tel:+12245349768">(224) 534-9768</a></p>
+        <p><a href="mailto:info@cptms.com">info@cptms.com</a></p>
+      </div>
+    </div>
+
+    <p class="updated">Last updated: June 4, 2026</p>
+
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <div>&copy; 2026 CPTMS. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
